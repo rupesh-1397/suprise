@@ -1,0 +1,58 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --night: #070b14;
+  --gold: #e7c98a;
+  --soft-gold: rgba(231, 201, 138, .72);
+  --teal: rgba(121, 211, 207, .72);
+}
+html, body {
+  height: 100%; overflow: hidden; background: var(--night);
+  touch-action: none; user-select: none;
+}
+body[data-theme="paper"] { background: #f3efe7; }
+#portrait { position: fixed; inset: 0; display: block; cursor: crosshair; }
+
+/* A quiet opening line; the actual code flood is rendered on the portrait canvas. */
+#opening {
+  position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none;
+  display: grid; place-items: center; background: transparent;
+}
+.opening-message {
+  position: relative; z-index: 2; padding: 0 22px; text-align: center;
+  color: #f7ead4; font: 500 clamp(21px, 3.5vw, 36px)/1.4 Georgia, 'Times New Roman', serif;
+  letter-spacing: .035em; text-shadow: 0 0 28px rgba(231,201,138,.34), 0 2px 18px rgba(0,0,0,.8);
+  opacity: 1; transition: none;
+}
+.opening-period { color: var(--gold); }
+#dedication {
+  position: fixed; z-index: 4; left: 50%; top: clamp(24px, 5.2vh, 58px);
+  width: min(90vw, 820px); transform: translate(-50%, -10px); text-align: center;
+  color: #f6e8cf; font: italic 500 clamp(16px, 2.15vw, 23px)/1.5 Georgia, 'Times New Roman', serif;
+  letter-spacing: .025em; text-shadow: 0 2px 18px rgba(0,0,0,.95), 0 0 24px rgba(231,201,138,.24);
+  opacity: 0; pointer-events: none; animation: none;
+}
+
+#welcome {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; text-align: center;
+  font: 15px/1.6 ui-monospace, Menlo, monospace; color: #e9e9e9;
+}
+#welcome[hidden], #toast[hidden] { display: none; }
+#welcome h1 { font-size: 28px; letter-spacing: .08em; }
+#welcome .small { color: #888; font-size: 13px; }
+.button { margin-top: 8px; padding: 10px 22px; border: 1px solid #e7c98a; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.button:hover { background: #e7c98a; color: #10131a; }
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  max-width: min(640px, 92vw); padding: 12px 18px; border: 1px solid rgba(231,201,138,.25);
+  border-radius: 12px; background: rgba(10,15,25,.92); color: #eee;
+  font: 13px/1.5 ui-monospace, Menlo, monospace;
+}
+#toast pre { margin-top: 8px; padding: 8px; background: #000; border-radius: 6px; white-space: pre-wrap; user-select: text; }
+@media (prefers-reduced-motion: reduce) {
+  #opening { animation-duration: .4s; animation-delay: 2.5s; }
+  .code-rain { animation-delay: .7s; }
+  #dedication { animation-delay: 3.2s; }
+}
